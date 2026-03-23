@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>锋面天气系统 - 3D交互教学演示</title>
+    <link rel="stylesheet" href="front-waves.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边控制面板 -->
+        <aside class="sidebar">
+            <div class="header">
+                <h1>🌤️ 锋面天气系统</h1>
+                <p>3D交互式气象教学演示</p>
+            </div>
+
+            <!-- 锋面类型选择 -->
+            <div class="section">
+                <h2>🔀 选择锋面类型</h2>
+                <div class="front-selector">
+                    <button class="front-btn active" data-type="cold">❄️ 冷锋</button>
+                    <button class="front-btn" data-type="warm">☀️ 暖锋</button>
+                    <button class="front-btn" data-type="stationary">🌥️ 准静止锋</button>
+                </div>
+            </div>
+
+            <!-- 科学知识 -->
+            <div class="section info-box">
+                <h2>📚 科学知识</h2>
+                <div id="knowledgeBox">
+                    <!-- 动态更新 -->
+                </div>
+            </div>
+
+            <!-- 天气过程时间线 -->
+            <div class="section">
+                <h2>⏱️ 过程控制</h2>
+                <div class="control-group">
+                    <div class="control-buttons">
+                        <button id="playPauseBtn" class="btn btn-primary">播放</button>
+                        <button id="resetBtn" class="btn btn-secondary">重置</button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="animationSpeed">速度: <span id="speedValue">1.0</span>x</label>
+                    <input type="range" id="animationSpeed" min="0.25" max="3" step="0.25" value="1.0">
+                </div>
+                <div class="control-group">
+                    <label>进度:</label>
+                    <input type="range" id="timeSlider" min="0" max="100" value="0">
+                </div>
+            </div>
+
+            <!-- 显示选项 -->
+            <div class="section">
+                <h2>🎨 显示选项</h2>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="showLabels" checked> 显示标注
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="showCities" checked> 显示城市
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="showRain" checked> 显示降水
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="showClouds" checked> 显示云系
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="playMusic" checked> 背景音乐(雨声)
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label for="elevationSlider">地形夸张: <span id="elevationValue">1.0</span>x</label>
+                    <input type="range" id="elevationSlider" min="0.5" max="2" step="0.1" value="1.0">
+                </div>
+            </div>
+
+            <!-- 操作说明 -->
+            <div class="section help">
+                <h2>⌨️ 操作说明</h2>
+                <ul>
+                    <li><strong>左键拖拽</strong>: 旋转视角</li>
+                    <li><strong>右键拖拽</strong>: 平移相机</li>
+                    <li><strong>滚轮</strong>: 缩放</li>
+                    <li><strong>空格</strong>: 播放/暂停</li>
+                    <li><strong>R</strong>: 重置视角</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 主3D画布 -->
+        <main class="main-content">
+            <div id="threeContainer"></div>
+            
+            <!-- 顶部信息 -->
+            <div class="top-info">
+                <div class="front-title" id="frontTitle">❄️ 冷锋</div>
+                <div class="stage-info">
+                    阶段: <span id="stageName">过境前</span>
+                    | 时间: <span id="timeValue">0%</span>
+                </div>
+            </div>
+
+            <!-- 天气数据面板 -->
+            <div class="weather-panel">
+                <div class="weather-item">
+                    <span class="label">气温</span>
+                    <span class="value" id="tempValue">--°C</span>
+                </div>
+                <div class="weather-item">
+                    <span class="label">气压</span>
+                    <span class="value" id="pressValue">-- hPa</span>
+                </div>
+                <div class="weather-item">
+                    <span class="label">湿度</span>
+                    <span class="value" id="humidValue">--%</span>
+                </div>
+                <div class="weather-item">
+                    <span class="label">风向</span>
+                    <span class="value" id="windValue">--</span>
+                </div>
+            </div>
+            
+            <!-- 图例标注 -->
+            <div class="legend-box">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #4a90e2"></span>
+                    <span class="legend-text">冷气团</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ff6b6b"></span>
+                    <span class="legend-text">暖气团</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #bdc3c7"></span>
+                    <span class="legend-text">云系</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #5dade2"></span>
+                    <span class="legend-text">降水</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <script src="front-waves.js"></script>
+</body>
+</html>
